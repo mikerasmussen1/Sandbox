@@ -11,13 +11,8 @@
 <link rel="stylesheet" href="css/game.css" />
   <link rel="stylesheet" href="../_shared/boot.css">
   <script src="../_shared/load-gate.js"></script>
-<style>
-#demo-note { position: fixed; left: 12px; bottom: 8px; z-index: 80; margin: 0; color: #fff6d8; font: 600 12px sans-serif; letter-spacing: 0.02em; text-shadow: 0 1px 2px #000; pointer-events: none; }
-</style>
 </head>
   <body>
-<p id="demo-note">Demo preview, no real money</p>
-
 <div id="biab-boot" role="status" aria-live="polite">
   <div class="biab-boot-card">
     <p class="biab-boot-title">Auric Dynamo</p>
@@ -68,7 +63,7 @@
           <strong id="hero"></strong>
           <span id="net">Net pending</span>
         </div>
-        <div class="led energy"><span>Surge</span><strong id="meter">0/10</strong></div>
+        <div class="led energy" id="surge-led"><span>Surge</span><strong id="meter">0/10</strong></div>
       </div>
       <div id="lines"></div>
       <p id="session-line"><span>Session net</span> <b id="session">0</b></p>

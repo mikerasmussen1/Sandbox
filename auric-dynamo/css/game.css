@@ -86,9 +86,9 @@ h1, h2, h3, p { margin: 0; }
   position: absolute;
   z-index: 4;
   left: 465px;
-  top: 98px;
+  top: 108px;
   width: 350px;
-  height: 84px;
+  height: 62px;
   object-fit: contain;
   filter: drop-shadow(0 0 8px rgba(255, 220, 140, 0.85));
   animation: wordglow 2.8s ease-in-out infinite;
@@ -177,9 +177,10 @@ h1, h2, h3, p { margin: 0; }
 }
 #build {
   position: absolute;
-  left: 273px;
-  top: 196px;
-  width: 422px;
+  left: 240px;
+  top: 174px;
+  width: 487px;
+  height: 64px;
   z-index: 4;
   display: grid;
   justify-items: center;
@@ -192,14 +193,21 @@ h1, h2, h3, p { margin: 0; }
 @keyframes banner-in { from { opacity: 0; transform: translateY(10px); } }
 #build-digits {
   font-family: "Auric Serif", "Noto Serif", serif;
-  font-size: 56px;
+  font-size: 58px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   line-height: 0.95;
   color: #fff6d8;
   text-shadow: 0 0 18px rgba(224, 177, 90, 0.9), 0 3px 0 #1a1208;
+  box-sizing: border-box;
+  text-align: center;
 }
-#build-digits.flash { animation: pop 0.28s ease-out; }
+/* Landscape: the plate spans the reel window, so six digits sit in the same plaque the short numbers use. */
+#cabinet:not([data-orient="portrait"]) #build-digits {
+  width: 100%;
+  min-width: 6.6ch;
+}
+#build-digits.flash { animation: pop 0.28s ease-out; text-shadow: 0 0 22px #fff6d8, 0 0 8px #e0b15a; }
 /* QA row 9: the caption and the number sat on the bulbs at 2.16:1; each now has its own dark plate. */
 #feature-banner:not(:empty), #build-digits:not(:empty) {
   background: rgba(8, 6, 3, 0.88);
@@ -248,29 +256,26 @@ h1, h2, h3, p { margin: 0; }
 
 #stage {
   position: absolute;
-  left: 273px;
-  top: 286px;
-  width: 422px;
-  height: 248px;
+  left: 240px;
+  top: 240px;
+  width: 487px;
+  height: 297px;
   overflow: hidden;
   display: block;
 }
-#stage.lp-stage { display: block; width: 422px; height: 248px; overflow: hidden; }
+#stage.lp-stage { display: block; width: 487px; height: 297px; overflow: hidden; }
 #stage::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background:
-    linear-gradient(180deg, #06110e 0%, #06110e 8%, rgba(6, 17, 14, 0.72) 16%, transparent 26%, transparent 74%, rgba(6, 17, 14, 0.72) 84%, #06110e 92%, #06110e 100%),
-    radial-gradient(ellipse at 50% 48%, transparent 46%, rgba(0, 0, 0, 0.42) 100%);
 }
 .reel-slot {
   position: absolute;
   top: 0;
   height: 100%;
-  width: calc(25% - 2px);
+  width: 25%;
   pointer-events: none;
 }
 #reels {
@@ -280,16 +285,15 @@ h1, h2, h3, p { margin: 0; }
   height: auto;
   top: 50%;
   transform: translateY(-50%);
-  border-radius: 8px;
   background: transparent;
 }
 #cabinet[data-energy="spin"] #reels { filter: drop-shadow(0 0 10px rgba(159, 255, 224, 0.45)); }
 #reel-sweep {
   position: absolute;
-  left: 273px;
-  top: 286px;
-  width: 422px;
-  height: 248px;
+  left: 240px;
+  top: 240px;
+  width: 487px;
+  height: 297px;
   pointer-events: none;
   z-index: 2;
   background: center / 80% 40% no-repeat;
@@ -393,9 +397,18 @@ h1, h2, h3, p { margin: 0; }
   50% { transform: translate(-2px, 1px); }
   75% { transform: translate(1px, 1px); }
 }
+#cabinet[data-tease="1"][data-energy="spin"][data-motion="allow"] #stage {
+  animation: tease-glow 0.55s ease-in-out infinite;
+}
+@keyframes tease-glow {
+  50% { box-shadow: 0 0 28px #f3d48a, inset 0 0 0 3px #fff1c8; }
+}
 #cabinet[data-motion="reduce"] #stage { animation: none; }
 #coins { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 #bigwin-art { position: relative; z-index: 3; width: min(92%, 760px); filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.75)); }
+#bigwin[data-tier="mega"] #bigwin-art { transform: scale(1.06); }
+#bigwin[data-tier="super"] #bigwin-art { transform: scale(1.12); }
+#bigwin[data-tier="epic"] #bigwin-art { transform: scale(1.2); }
 #plate-amount {
   position: absolute;
   left: 50%;
@@ -553,7 +566,7 @@ dialog::backdrop { background: rgba(7, 11, 16, 0.72); }
 #cabinet[data-orient="portrait"] #build-digits { font-size: 76px; }
 #cabinet[data-orient="portrait"] #stage,
 #cabinet[data-orient="portrait"] #stage.lp-stage,
-#cabinet[data-orient="portrait"] #reel-sweep { left: 148px; top: 424px; width: 424px; height: 176px; }
+#cabinet[data-orient="portrait"] #reel-sweep { left: 148px; top: 424px; width: 424px; height: 240px; }
 #cabinet[data-orient="portrait"] #wheel-host { left: 230px; top: 676px; width: 260px; height: 260px; }
 /* The wheel feature opens across the field's full width while it spins and lands (it grows; it closes at once). */
 #cabinet[data-orient="portrait"][data-phase="wheel"] #wheel-host,
