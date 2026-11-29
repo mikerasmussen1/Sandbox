@@ -30,6 +30,7 @@ html, body {
   display: grid;
   place-items: center;
 }
+#rules { z-index: 80; }
 #loading {
   background: #140c04 center / cover no-repeat;
 }
