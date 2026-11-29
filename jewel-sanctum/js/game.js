@@ -1295,15 +1295,15 @@ class X {
     return Yg.identity();
   }
 }
-const Yg = new X(), qg = new X(), _n = [1, 1, 0, -1, -1, -1, 0, 1, 1, 1, 0, -1, -1, -1, 0, 1], yn = [0, 1, 1, 1, 0, -1, -1, -1, 0, 1, 1, 1, 0, -1, -1, -1], xn = [0, -1, -1, -1, 0, 1, 1, 1, 0, 1, 1, 1, 0, -1, -1, -1], vn = [1, 1, 0, -1, -1, -1, 0, 1, -1, -1, 0, 1, 1, 1, 0, -1], Na = [], ad = [], Pr = Math.sign;
+const Yg = new X(), qg = new X(), bn = [1, 1, 0, -1, -1, -1, 0, 1, 1, 1, 0, -1, -1, -1, 0, 1], _n = [0, 1, 1, 1, 0, -1, -1, -1, 0, 1, 1, 1, 0, -1, -1, -1], yn = [0, -1, -1, -1, 0, 1, 1, 1, 0, 1, 1, 1, 0, -1, -1, -1], xn = [1, 1, 0, -1, -1, -1, 0, 1, -1, -1, 0, 1, 1, 1, 0, -1], Na = [], ad = [], Pr = Math.sign;
 function Kg() {
   for (let s = 0; s < 16; s++) {
     const e = [];
     Na.push(e);
     for (let t = 0; t < 16; t++) {
-      const n = Pr(_n[s] * _n[t] + xn[s] * yn[t]), r = Pr(yn[s] * _n[t] + vn[s] * yn[t]), i = Pr(_n[s] * xn[t] + xn[s] * vn[t]), a = Pr(yn[s] * xn[t] + vn[s] * vn[t]);
+      const n = Pr(bn[s] * bn[t] + yn[s] * _n[t]), r = Pr(_n[s] * bn[t] + xn[s] * _n[t]), i = Pr(bn[s] * yn[t] + yn[s] * xn[t]), a = Pr(_n[s] * yn[t] + xn[s] * xn[t]);
       for (let o = 0; o < 16; o++)
-        if (_n[o] === n && yn[o] === r && xn[o] === i && vn[o] === a) {
+        if (bn[o] === n && _n[o] === r && yn[o] === i && xn[o] === a) {
           e.push(o);
           break;
         }
@@ -1311,7 +1311,7 @@ function Kg() {
   }
   for (let s = 0; s < 16; s++) {
     const e = new X();
-    e.set(_n[s], yn[s], xn[s], vn[s], 0, 0), ad.push(e);
+    e.set(bn[s], _n[s], yn[s], xn[s], 0, 0), ad.push(e);
   }
 }
 Kg();
@@ -1410,28 +1410,28 @@ const le = {
    * @returns {GD8Symmetry} The X-component of the U-axis
    *    after rotating the axes.
    */
-  uX: (s) => _n[s],
+  uX: (s) => bn[s],
   /**
    * @group groupD8
    * @param {GD8Symmetry} ind - sprite rotation angle.
    * @returns {GD8Symmetry} The Y-component of the U-axis
    *    after rotating the axes.
    */
-  uY: (s) => yn[s],
+  uY: (s) => _n[s],
   /**
    * @group groupD8
    * @param {GD8Symmetry} ind - sprite rotation angle.
    * @returns {GD8Symmetry} The X-component of the V-axis
    *    after rotating the axes.
    */
-  vX: (s) => xn[s],
+  vX: (s) => yn[s],
   /**
    * @group groupD8
    * @param {GD8Symmetry} ind - sprite rotation angle.
    * @returns {GD8Symmetry} The Y-component of the V-axis
    *    after rotating the axes.
    */
-  vY: (s) => vn[s],
+  vY: (s) => xn[s],
   /**
    * @group groupD8
    * @param {GD8Symmetry} rotation - symmetry whose opposite
@@ -7179,7 +7179,7 @@ q.add(
   pt,
   No
 );
-var hn = /* @__PURE__ */ ((s) => (s[s.Low = 0] = "Low", s[s.Normal = 1] = "Normal", s[s.High = 2] = "High", s))(hn || {});
+var cn = /* @__PURE__ */ ((s) => (s[s.Low = 0] = "Low", s[s.Normal = 1] = "Normal", s[s.High = 2] = "High", s))(cn || {});
 function bt(s) {
   if (typeof s != "string")
     throw new TypeError(`Path must be a string. Received ${JSON.stringify(s)}`);
@@ -8219,7 +8219,7 @@ const Yb = {
     id: "spritesheet",
     extension: {
       type: C.LoadParser,
-      priority: hn.Normal,
+      priority: cn.Normal,
       name: "spritesheetLoader"
     },
     async testParse(s, e) {
@@ -9369,7 +9369,7 @@ $d.defaultOptions = {
   isStatic: !1
 };
 let Ft = $d;
-class on {
+class an {
   /**
    * Create a new instance of the Bind Group.
    * @param resources - The resources that are bound together for use by a shader.
@@ -9514,13 +9514,13 @@ class Xt extends Ke {
       });
       let d = 0;
       for (const c in i)
-        h[c] || (t && !n && V(`[Shader] the resource '${c}' matches no binding in the WGSL source — is the name correct?`), r[99] || (r[99] = new on(), this._ownedBindGroups.push(r[99])), h[c] = { group: 99, binding: d, name: c }, o[99] = o[99] || {}, o[99][d] = c, d++);
+        h[c] || (t && !n && V(`[Shader] the resource '${c}' matches no binding in the WGSL source — is the name correct?`), r[99] || (r[99] = new an(), this._ownedBindGroups.push(r[99])), h[c] = { group: 99, binding: d, name: c }, o[99] = o[99] || {}, o[99][d] = c, d++);
       for (const c in i) {
         const u = c;
         let f = i[c];
         !f.source && !f._resourceType && (f = new Ft(f));
         const p = h[u];
-        p && (r[p.group] || (r[p.group] = new on(), this._ownedBindGroups.push(r[p.group])), r[p.group].setResource(f, p.binding));
+        p && (r[p.group] || (r[p.group] = new an(), this._ownedBindGroups.push(r[p.group])), r[p.group].setResource(f, p.binding));
       }
     }
     this.groups = r, this._uniformBindMap = o, this.resources = this._buildResourceAccessor(r, h);
@@ -9534,7 +9534,7 @@ class Xt extends Ke {
    */
   addResource(e, t, n) {
     var r, i;
-    (r = this._uniformBindMap)[t] || (r[t] = {}), (i = this._uniformBindMap[t])[n] || (i[n] = e), this.groups[t] || (this.groups[t] = new on(), this._ownedBindGroups.push(this.groups[t]));
+    (r = this._uniformBindMap)[t] || (r[t] = {}), (i = this._uniformBindMap[t])[n] || (i[n] = e), this.groups[t] || (this.groups[t] = new an(), this._ownedBindGroups.push(this.groups[t]));
   }
   _buildResourceAccessor(e, t) {
     const n = {};
@@ -9985,7 +9985,7 @@ function D_(s, e) {
   return $e(s.prev, s, e.prev) < 0 && $e(e.next, s, s.next) < 0;
 }
 const st = [];
-let Yn = [], pn = new Uint32Array(0), Is = new Uint32Array(0);
+let Yn = [], fn = new Uint32Array(0), Is = new Uint32Array(0);
 const Bs = new Uint32Array(256);
 function U_(s, e, t, n) {
   let r = s, i = 0;
@@ -10023,9 +10023,9 @@ function N_(s) {
     }
     return;
   }
-  pn.length < s && (pn = new Uint32Array(s), Is = new Uint32Array(s), Yn = new Array(s));
-  for (let e = 0; e < s; e++) pn[e] = st[e].z;
-  Ur(s, st, pn, Yn, Is, 0), Ur(s, Yn, Is, st, pn, 8), Ur(s, st, pn, Yn, Is, 16), Ur(s, Yn, Is, st, pn, 24);
+  fn.length < s && (fn = new Uint32Array(s), Is = new Uint32Array(s), Yn = new Array(s));
+  for (let e = 0; e < s; e++) fn[e] = st[e].z;
+  Ur(s, st, fn, Yn, Is, 0), Ur(s, Yn, Is, st, fn, 8), Ur(s, st, fn, Yn, Is, 16), Ur(s, Yn, Is, st, fn, 24);
 }
 function Ur(s, e, t, n, r, i) {
   Bs.fill(0);
@@ -10974,7 +10974,7 @@ const aa = {
 }, Q_ = {
   extension: {
     type: C.LoadParser,
-    priority: hn.Normal
+    priority: cn.Normal
   },
   /** used for deprecation purposes */
   name: "loadBitmapFont",
@@ -11329,7 +11329,7 @@ function ws(s, e) {
 const hy = ".json", uy = "application/json", dy = {
   extension: {
     type: C.LoadParser,
-    priority: hn.Low
+    priority: cn.Low
   },
   /** used for deprecation purposes */
   name: "loadJson",
@@ -11346,7 +11346,7 @@ const hy = ".json", uy = "application/json", dy = {
   id: "text",
   extension: {
     type: C.LoadParser,
-    priority: hn.Low,
+    priority: cn.Low,
     name: "loadTxt"
   },
   test(s) {
@@ -11391,7 +11391,7 @@ function wy(s) {
 const Sy = {
   extension: {
     type: C.LoadParser,
-    priority: hn.Low
+    priority: cn.Low
   },
   /** used for deprecation purposes */
   name: "loadWebFont",
@@ -12453,7 +12453,7 @@ function Iy(s, e, t, n) {
     const l = o < e ? s[o] : H.EMPTY.source;
     r[i++] = l.source, r[i++] = l.style;
   }
-  const a = new on(r);
+  const a = new an(r);
   return df[t] = a, a;
 }
 class Xc {
@@ -12812,7 +12812,7 @@ pf.defaultOptions = {
 };
 let Uy = pf;
 var ke = /* @__PURE__ */ ((s) => (s[s.MAP_READ = 1] = "MAP_READ", s[s.MAP_WRITE = 2] = "MAP_WRITE", s[s.COPY_SRC = 4] = "COPY_SRC", s[s.COPY_DST = 8] = "COPY_DST", s[s.INDEX = 16] = "INDEX", s[s.VERTEX = 32] = "VERTEX", s[s.UNIFORM = 64] = "UNIFORM", s[s.STORAGE = 128] = "STORAGE", s[s.INDIRECT = 256] = "INDIRECT", s[s.QUERY_RESOLVE = 512] = "QUERY_RESOLVE", s[s.STATIC = 1024] = "STATIC", s))(ke || {});
-class ln extends Ke {
+class on extends Ke {
   /**
    * Creates a new Buffer with the given options
    * @param options - the options for the buffer
@@ -12888,9 +12888,9 @@ class ln extends Ke {
   }
 }
 function gf(s, e) {
-  if (!(s instanceof ln)) {
+  if (!(s instanceof on)) {
     let t = e ? ke.INDEX : ke.VERTEX;
-    s instanceof Array && (e ? (s = new Uint32Array(s), t = ke.INDEX | ke.COPY_DST) : (s = new Float32Array(s), t = ke.VERTEX | ke.COPY_DST)), s = new ln({
+    s instanceof Array && (e ? (s = new Uint32Array(s), t = ke.INDEX | ke.COPY_DST) : (s = new Float32Array(s), t = ke.VERTEX | ke.COPY_DST)), s = new on({
       data: s,
       label: e ? "index-mesh-buffer" : "vertex-mesh-buffer",
       usage: t
@@ -12912,7 +12912,7 @@ function Ny(s, e, t) {
   return t.minX = i, t.minY = a, t.maxX = o, t.maxY = l, t;
 }
 function $y(s) {
-  return (s instanceof ln || Array.isArray(s) || s.BYTES_PER_ELEMENT) && (s = {
+  return (s instanceof on || Array.isArray(s) || s.BYTES_PER_ELEMENT) && (s = {
     buffer: s
   }), s.buffer = gf(s.buffer, !1), s;
 }
@@ -13020,12 +13020,12 @@ class Zo extends Ke {
 const Wy = new Float32Array(1), Hy = new Uint32Array(1);
 class zy extends Zo {
   constructor() {
-    const t = new ln({
+    const t = new on({
       data: Wy,
       label: "attribute-batch-buffer",
       usage: ke.VERTEX | ke.COPY_DST,
       shrinkToFit: !1
-    }), n = new ln({
+    }), n = new on({
       data: Hy,
       label: "index-batch-buffer",
       usage: ke.INDEX | ke.COPY_DST,
@@ -13784,7 +13784,7 @@ function ah(s, e, t, n, r, i, a, o) {
   const p = l + u, m = h + f, g = d + u, b = c + f;
   return o.push(p, m), o.push(g, b), 2;
 }
-function mn(s, e, t, n, r, i, a, o) {
+function pn(s, e, t, n, r, i, a, o) {
   const l = t - s, h = n - e;
   let d = Math.atan2(l, h), c = Math.atan2(r - s, i - e);
   o && d < c ? d += Math.PI * 2 : !o && d > c && (c += Math.PI * 2);
@@ -13831,7 +13831,7 @@ function il(s, e, t, n, r, i) {
   let v = s[0], w = s[1], x = s[2], S = s[3], T = 0, A = 0, M = -(w - S), E = v - x, I = 0, k = 0, D = Math.sqrt(M * M + E * E);
   M /= D, E /= D, M *= b, E *= b;
   const Y = l, P = (1 - Y) * 2, O = Y * 2;
-  c || (o.cap === "round" ? m += mn(
+  c || (o.cap === "round" ? m += pn(
     v - M * (P - O) * 0.5,
     w - E * (P - O) * 0.5,
     v - M * P,
@@ -13857,7 +13857,7 @@ function il(s, e, t, n, r, i) {
       ), f.push(
         x + M * O,
         S + E * O
-      ), N >= 0 && (o.join === "round" ? m += mn(
+      ), N >= 0 && (o.join === "round" ? m += pn(
         x,
         S,
         x - M * P,
@@ -13876,7 +13876,7 @@ function il(s, e, t, n, r, i) {
       continue;
     }
     const re = (-M + v) * (-E + S) - (-M + x) * (-E + w), he = (-I + T) * (-k + S) - (-I + x) * (-k + A), ve = (Q * he - $ * re) / U, be = (J * re - G * he) / U, De = (ve - x) * (ve - x) + (be - S) * (be - S), we = x + (ve - x) * P, Ue = S + (be - S) * P, Ne = x - (ve - x) * O, de = S - (be - S) * O, Se = Math.min(Q * Q + G * G, $ * $ + J * J), Ee = te ? P : O, ue = Se + Ee * Ee * _;
-    De <= ue ? o.join === "bevel" || De / _ > y ? (te ? (f.push(we, Ue), f.push(x + M * O, S + E * O), f.push(we, Ue), f.push(x + I * O, S + k * O)) : (f.push(x - M * P, S - E * P), f.push(Ne, de), f.push(x - I * P, S - k * P), f.push(Ne, de)), m += 2) : o.join === "round" ? te ? (f.push(we, Ue), f.push(x + M * O, S + E * O), m += mn(
+    De <= ue ? o.join === "bevel" || De / _ > y ? (te ? (f.push(we, Ue), f.push(x + M * O, S + E * O), f.push(we, Ue), f.push(x + I * O, S + k * O)) : (f.push(x - M * P, S - E * P), f.push(Ne, de), f.push(x - I * P, S - k * P), f.push(Ne, de)), m += 2) : o.join === "round" ? te ? (f.push(we, Ue), f.push(x + M * O, S + E * O), m += pn(
       x,
       S,
       x + M * O,
@@ -13885,7 +13885,7 @@ function il(s, e, t, n, r, i) {
       S + k * O,
       f,
       !0
-    ) + 4, f.push(we, Ue), f.push(x + I * O, S + k * O)) : (f.push(x - M * P, S - E * P), f.push(Ne, de), m += mn(
+    ) + 4, f.push(we, Ue), f.push(x + I * O, S + k * O)) : (f.push(x - M * P, S - E * P), f.push(Ne, de), m += pn(
       x,
       S,
       x - M * P,
@@ -13894,7 +13894,7 @@ function il(s, e, t, n, r, i) {
       S - k * P,
       f,
       !1
-    ) + 4, f.push(x - I * P, S - k * P), f.push(Ne, de)) : (f.push(we, Ue), f.push(Ne, de)) : (f.push(x - M * P, S - E * P), f.push(x + M * O, S + E * O), o.join === "round" ? te ? m += mn(
+    ) + 4, f.push(x - I * P, S - k * P), f.push(Ne, de)) : (f.push(we, Ue), f.push(Ne, de)) : (f.push(x - M * P, S - E * P), f.push(x + M * O, S + E * O), o.join === "round" ? te ? m += pn(
       x,
       S,
       x + M * O,
@@ -13903,7 +13903,7 @@ function il(s, e, t, n, r, i) {
       S + k * O,
       f,
       !0
-    ) + 2 : m += mn(
+    ) + 2 : m += pn(
       x,
       S,
       x - M * P,
@@ -13914,7 +13914,7 @@ function il(s, e, t, n, r, i) {
       !1
     ) + 2 : o.join === "miter" && De / _ <= y && (te ? (f.push(Ne, de), f.push(Ne, de)) : (f.push(we, Ue), f.push(we, Ue)), m += 2), f.push(x - I * P, S - k * P), f.push(x + I * O, S + k * O), m += 2);
   }
-  v = s[(p - 2) * 2], w = s[(p - 2) * 2 + 1], x = s[(p - 1) * 2], S = s[(p - 1) * 2 + 1], M = -(w - S), E = v - x, D = Math.sqrt(M * M + E * E), M /= D, E /= D, M *= b, E *= b, f.push(x - M * P, S - E * P), f.push(x + M * O, S + E * O), c || (o.cap === "round" ? m += mn(
+  v = s[(p - 2) * 2], w = s[(p - 2) * 2 + 1], x = s[(p - 1) * 2], S = s[(p - 1) * 2 + 1], M = -(w - S), E = v - x, D = Math.sqrt(M * M + E * E), M /= D, E /= D, M *= b, E *= b, f.push(x - M * P, S - E * P), f.push(x + M * O, S + E * O), c || (o.cap === "round" ? m += pn(
     x - M * (P - O) * 0.5,
     S - E * (P - O) * 0.5,
     x - M * P,
@@ -15698,14 +15698,14 @@ function s0(s, e) {
   const t = { ...e, ...s }, n = ge.shared.setValue(t.color);
   return t.alpha *= n.alpha, t.color = n.toNumber(), t;
 }
-function Tn(s, e) {
+function Sn(s, e) {
   if (s == null)
     return null;
   const t = {}, n = s;
   return Qx(s) ? t0(t, s, e) : e0(s) ? n0(t, s, e) : bh(s) ? yh(t, s, e) : _h(s) ? xh(t, s, e) : n.fill && bh(n.fill) ? yh(n, n.fill, e) : n.fill && _h(n.fill) ? xh(n, n.fill, e) : s0(n, e);
 }
 function wi(s, e) {
-  const { width: t, alignment: n, miterLimit: r, cap: i, join: a, pixelLine: o, ...l } = e, h = Tn(s, l);
+  const { width: t, alignment: n, miterLimit: r, cap: i, join: a, pixelLine: o, ...l } = e, h = Sn(s, l);
   return h ? {
     width: t,
     alignment: n,
@@ -15759,7 +15759,7 @@ const i0 = new Ae(), vh = new X(), cl = class Ct extends Ke {
     return this._fillStyle;
   }
   set fillStyle(e) {
-    this._fillStyle = Tn(e, Ct.defaultFillStyle);
+    this._fillStyle = Sn(e, Ct.defaultFillStyle);
   }
   /**
    * The current stroke style of the graphics context. Similar to fill styles, stroke styles can encompass colors, gradients, patterns, or more detailed configurations via a StrokeStyle object.
@@ -15778,7 +15778,7 @@ const i0 = new Ae(), vh = new X(), cl = class Ct extends Ke {
    * @returns The instance of the current GraphicsContext for method chaining.
    */
   setFillStyle(e) {
-    return this._fillStyle = Tn(e, Ct.defaultFillStyle), this;
+    return this._fillStyle = Sn(e, Ct.defaultFillStyle), this;
   }
   /**
    * Sets the current stroke style of the graphics context. Similar to fill styles, stroke styles can
@@ -15788,7 +15788,7 @@ const i0 = new Ae(), vh = new X(), cl = class Ct extends Ke {
    * @returns The instance of the current GraphicsContext for method chaining.
    */
   setStrokeStyle(e) {
-    return this._strokeStyle = Tn(e, Ct.defaultStrokeStyle), this;
+    return this._strokeStyle = Sn(e, Ct.defaultStrokeStyle), this;
   }
   texture(e, t, n, r, i, a) {
     return this.instructions.push({
@@ -15816,7 +15816,7 @@ const i0 = new Ae(), vh = new X(), cl = class Ct extends Ke {
   fill(e, t) {
     let n;
     const r = this.instructions[this.instructions.length - 1];
-    return this._tick === 0 && r?.action === "stroke" ? n = r.data.path : n = this._activePath.clone(), n ? (e != null && (t !== void 0 && typeof e == "number" && (z(pe, "GraphicsContext.fill(color, alpha) is deprecated, use GraphicsContext.fill({ color, alpha }) instead"), e = { color: e, alpha: t }), this._fillStyle = Tn(e, Ct.defaultFillStyle)), this.instructions.push({
+    return this._tick === 0 && r?.action === "stroke" ? n = r.data.path : n = this._activePath.clone(), n ? (e != null && (t !== void 0 && typeof e == "number" && (z(pe, "GraphicsContext.fill(color, alpha) is deprecated, use GraphicsContext.fill({ color, alpha }) instead"), e = { color: e, alpha: t }), this._fillStyle = Sn(e, Ct.defaultFillStyle)), this.instructions.push({
       action: "fill",
       // TODO copy fill style!
       data: { style: this.fillStyle, path: n }
@@ -16399,7 +16399,7 @@ function ul(s, e, t) {
 const a0 = ".svg", o0 = "image/svg+xml", l0 = {
   extension: {
     type: C.LoadParser,
-    priority: hn.Low,
+    priority: cn.Low,
     name: "loadSVG"
   },
   /** used for deprecation purposes */
@@ -16648,7 +16648,7 @@ const Of = {
   id: "texture",
   extension: {
     type: C.LoadParser,
-    priority: hn.High,
+    priority: cn.High,
     name: "loadTextures"
   },
   config: {
@@ -19414,7 +19414,7 @@ class jf {
       uOutputFrame: { value: new Float32Array(4), type: "vec4<f32>" },
       uGlobalFrame: { value: new Float32Array(4), type: "vec4<f32>" },
       uOutputTexture: { value: new Float32Array(4), type: "vec4<f32>" }
-    }), this._globalFilterBindGroup = new on({}), this.renderer = e;
+    }), this._globalFilterBindGroup = new an({}), this.renderer = e;
   }
   /**
    * The back texture of the currently active filter. Requires the filter to have `blendRequired` set to true.
@@ -20198,7 +20198,7 @@ q.add(Xf);
 q.add(qf);
 q.add(V0);
 q.add(ll);
-class cn extends jo {
+class ln extends jo {
   /**
    * Creates a new Graphics object.
    * @param options - Options for the Graphics.
@@ -20893,7 +20893,7 @@ class cn extends jo {
    * @see {@link GraphicsContext} For understanding the shared context behavior
    */
   clone(e = !1) {
-    return e ? new cn(this._context.clone()) : (this._ownedContext = null, new cn(this._context));
+    return e ? new ln(this._context.clone()) : (this._ownedContext = null, new ln(this._context));
   }
   // -------- v7 deprecations ---------
   /**
@@ -21332,9 +21332,9 @@ function q0(s, e) {
     style: s[1]
   }), t;
 }
-let gn = null, Wt = null;
+let mn = null, Wt = null;
 function K0(s, e) {
-  gn || (gn = ee.get().createCanvas(256, 128), Wt = gn.getContext("2d", { willReadFrequently: !0 }), Wt.globalCompositeOperation = "copy", Wt.globalAlpha = 1), (gn.width < s || gn.height < e) && (gn.width = cs(s), gn.height = cs(e));
+  mn || (mn = ee.get().createCanvas(256, 128), Wt = mn.getContext("2d", { willReadFrequently: !0 }), Wt.globalCompositeOperation = "copy", Wt.globalAlpha = 1), (mn.width < s || mn.height < e) && (mn.width = cs(s), mn.height = cs(e));
 }
 function Rh(s, e, t) {
   for (let n = 0, r = 4 * t * e; n < e; ++n, r += 4)
@@ -22801,10 +22801,10 @@ class _v {
     }
   }
 }
-const es = new _v(), gl = class wn extends Ke {
+const es = new _v(), gl = class vn extends Ke {
   constructor(e = {}) {
-    super(), this.uid = me("textStyle"), this._tick = 0, this._cachedFontString = null, yv(e), e instanceof wn && (e = e._toObject());
-    const r = { ...wn.defaultTextStyle, ...e };
+    super(), this.uid = me("textStyle"), this._tick = 0, this._cachedFontString = null, yv(e), e instanceof vn && (e = e._toObject());
+    const r = { ...vn.defaultTextStyle, ...e };
     for (const i in r) {
       const a = i;
       this[a] = r[i];
@@ -22833,7 +22833,7 @@ const es = new _v(), gl = class wn extends Ke {
     return this._dropShadow;
   }
   set dropShadow(e) {
-    this._dropShadow !== e && (e !== null && typeof e == "object" ? this._dropShadow = this._createProxy({ ...wn.defaultDropShadow, ...e }) : this._dropShadow = e ? this._createProxy({ ...wn.defaultDropShadow }) : null, this.update());
+    this._dropShadow !== e && (e !== null && typeof e == "object" ? this._dropShadow = this._createProxy({ ...vn.defaultDropShadow, ...e }) : this._dropShadow = e ? this._createProxy({ ...vn.defaultDropShadow }) : null, this.update());
   }
   /** The font family, can be a single font name, or a list of names where the first is the preferred font. */
   get fontFamily() {
@@ -23006,11 +23006,11 @@ const es = new _v(), gl = class wn extends Ke {
   }
   set fill(e) {
     e !== this._originalFill && (this._originalFill = e, this._isFillStyle(e) && (this._originalFill = this._createProxy({ ...ut.defaultFillStyle, ...e }, () => {
-      this._fill = Tn(
+      this._fill = Sn(
         { ...this._originalFill },
         ut.defaultFillStyle
       );
-    })), this._fill = Tn(
+    })), this._fill = Sn(
       e === 0 ? "black" : e,
       ut.defaultFillStyle
     ), this.update());
@@ -23058,7 +23058,7 @@ const es = new _v(), gl = class wn extends Ke {
   }
   /** Resets all properties to the default values */
   reset() {
-    const e = wn.defaultTextStyle;
+    const e = vn.defaultTextStyle;
     for (const t in e)
       this[t] = e[t];
   }
@@ -23136,7 +23136,7 @@ const es = new _v(), gl = class wn extends Ke {
    * @returns New cloned TextStyle object
    */
   clone() {
-    return new wn(this._toObject());
+    return new vn(this._toObject());
   }
   /**
    * Returns the final padding for the text style, taking into account any filters applied.
@@ -23971,7 +23971,7 @@ function kv() {
   const { userAgent: s } = ee.get().getNavigator();
   return /^((?!chrome|android).)*safari/i.test(s);
 }
-const _l = class Sn {
+const _l = class wn {
   static _getPatternRepeat(e, t) {
     const n = e && e !== "clamp-to-edge", r = t && t !== "clamp-to-edge";
     return n && r ? "repeat" : n ? "repeat-x" : r ? "repeat-y" : "no-repeat";
@@ -23992,16 +23992,16 @@ const _l = class Sn {
       const m = r.globalUniforms.globalUniformData?.worldColor ?? 4294967295, g = h.color, b = (m >>> 24 & 255) / 255, _ = (g >>> 24 & 255) / 255, y = r.filter?.alphaMultiplier ?? 1, v = b * _ * y;
       if (v <= 0) continue;
       a.globalAlpha = v;
-      const w = m & 16777215, x = g & 16777215, S = is(rs(x, w)), T = d.frame, A = u.addressModeU ?? u.addressMode, M = u.addressModeV ?? u.addressMode, E = Sn._getPatternRepeat(A, M), I = d.source._resolution ?? d.source.resolution ?? 1, k = h.renderable?.renderGroup?.isCachedAsTexture, D = T.x * I, Y = T.y * I, P = T.width * I, O = T.height * I, j = h.bounds, L = r.renderTarget.renderTarget.isRoot, Q = j.minX, G = j.minY, $ = j.maxX - j.minX, J = j.maxY - j.minY, N = d.rotate, U = d.uvs, te = Math.min(U.x0, U.x1, U.x2, U.x3, U.y0, U.y1, U.y2, U.y3), re = Math.max(U.x0, U.x1, U.x2, U.x3, U.y0, U.y1, U.y2, U.y3), he = E !== "no-repeat" && (te < 0 || re > 1), be = N && !(!he && (S !== 16777215 || N));
-      be ? (Sn._tempPatternMatrix.copyFrom(h.transform), le.matrixAppendRotationInv(
-        Sn._tempPatternMatrix,
+      const w = m & 16777215, x = g & 16777215, S = is(rs(x, w)), T = d.frame, A = u.addressModeU ?? u.addressMode, M = u.addressModeV ?? u.addressMode, E = wn._getPatternRepeat(A, M), I = d.source._resolution ?? d.source.resolution ?? 1, k = h.renderable?.renderGroup?.isCachedAsTexture, D = T.x * I, Y = T.y * I, P = T.width * I, O = T.height * I, j = h.bounds, L = r.renderTarget.renderTarget.isRoot, Q = j.minX, G = j.minY, $ = j.maxX - j.minX, J = j.maxY - j.minY, N = d.rotate, U = d.uvs, te = Math.min(U.x0, U.x1, U.x2, U.x3, U.y0, U.y1, U.y2, U.y3), re = Math.max(U.x0, U.x1, U.x2, U.x3, U.y0, U.y1, U.y2, U.y3), he = E !== "no-repeat" && (te < 0 || re > 1), be = N && !(!he && (S !== 16777215 || N));
+      be ? (wn._tempPatternMatrix.copyFrom(h.transform), le.matrixAppendRotationInv(
+        wn._tempPatternMatrix,
         N,
         Q,
         G,
         $,
         J
       ), i.setContextTransform(
-        Sn._tempPatternMatrix,
+        wn._tempPatternMatrix,
         h.roundPixels === 1,
         void 0,
         k && L
@@ -24022,14 +24022,14 @@ const _l = class Sn {
         const St = De, Kt = we;
         if (St === 0 || Kt === 0) continue;
         const Jt = 1 / St, Rn = 1 / Kt, In = (U.x1 - U.x0) * Jt, Zt = (U.y1 - U.y0) * Jt, mt = (U.x3 - U.x0) * Rn, gt = (U.y3 - U.y0) * Rn, Qt = U.x0 - In * Ue - mt * Ne, xr = U.y0 - Zt * Ue - gt * Ne, Tt = d.source.pixelWidth, en = d.source.pixelHeight;
-        Sn._tempPatternMatrix.set(
+        wn._tempPatternMatrix.set(
           In * Tt,
           Zt * en,
           mt * Tt,
           gt * en,
           Qt * Tt,
           xr * en
-        ), oe.applyPatternTransform(ue, Sn._tempPatternMatrix), a.fillStyle = ue, a.fillRect(Ue, Ne, De, we);
+        ), oe.applyPatternTransform(ue, wn._tempPatternMatrix), a.fillStyle = ue, a.fillRect(Ue, Ne, De, we);
       } else {
         const Se = S !== 16777215 || N ? oe.getTintedCanvas({ texture: d }, S) : c, Ee = Se !== c;
         a.drawImage(
@@ -24602,7 +24602,7 @@ class gp {
       "CanvasRenderer: inverse masks are not supported on Canvas2D; ignoring inverse flag."
     );
     const i = e.mask.mask;
-    if (!(i instanceof cn)) {
+    if (!(i instanceof ln)) {
       this._warnOnce(
         "nonGraphics",
         "CanvasRenderer: only Graphics masks are supported in Canvas2D; skipping mask."
@@ -26213,7 +26213,7 @@ class Mp {
       0
     ), h.update();
     let c;
-    this._renderer.renderPipes.uniformBatch ? c = this._renderer.renderPipes.uniformBatch.getUniformBindGroup(h, !1) : (c = this._bindGroupPool.pop() || new on(), this._activeBindGroups.push(c), c.setResource(h, 0)), l.bindGroup = c, this._currentGlobalUniformData = l;
+    this._renderer.renderPipes.uniformBatch ? c = this._renderer.renderPipes.uniformBatch.getUniformBindGroup(h, !1) : (c = this._bindGroupPool.pop() || new an(), this._activeBindGroups.push(c), c.setResource(h, 0)), l.bindGroup = c, this._currentGlobalUniformData = l;
   }
   push(e) {
     this.bind(e), this._globalUniformDataStack[this._stackIndex++] = this._currentGlobalUniformData;
@@ -28247,13 +28247,13 @@ class Mw {
     this.width = -1, this.height = -1, this.msaa = !1, this._attachedMipLevel = 0, this._attachedLayer = 0, this.msaaRenderBuffer = [], this.stencilMode = Oe.DISABLED, this.stencilReference = 0, this.maskStackIndex = 0;
   }
 }
-const un = [];
-un[Oe.NONE] = void 0;
-un[Oe.DISABLED] = {
+const hn = [];
+hn[Oe.NONE] = void 0;
+hn[Oe.DISABLED] = {
   stencilWriteMask: 0,
   stencilReadMask: 0
 };
-un[Oe.RENDERING_MASK_ADD] = {
+hn[Oe.RENDERING_MASK_ADD] = {
   stencilFront: {
     compare: "equal",
     passOp: "increment-clamp"
@@ -28263,7 +28263,7 @@ un[Oe.RENDERING_MASK_ADD] = {
     passOp: "increment-clamp"
   }
 };
-un[Oe.RENDERING_MASK_REMOVE] = {
+hn[Oe.RENDERING_MASK_REMOVE] = {
   stencilFront: {
     compare: "equal",
     passOp: "decrement-clamp"
@@ -28273,7 +28273,7 @@ un[Oe.RENDERING_MASK_REMOVE] = {
     passOp: "decrement-clamp"
   }
 };
-un[Oe.MASK_ACTIVE] = {
+hn[Oe.MASK_ACTIVE] = {
   stencilWriteMask: 0,
   stencilFront: {
     compare: "equal",
@@ -28284,7 +28284,7 @@ un[Oe.MASK_ACTIVE] = {
     passOp: "keep"
   }
 };
-un[Oe.INVERSE_MASK_ACTIVE] = {
+hn[Oe.INVERSE_MASK_ACTIVE] = {
   stencilWriteMask: 0,
   stencilFront: {
     compare: "not-equal",
@@ -28334,7 +28334,7 @@ class qp {
     this._stencilCache.enabled = !1, this._stencilCache.stencilMode = Oe.NONE, this._stencilCache.stencilReference = 0;
   }
   setStencilMode(e, t) {
-    const n = this._activeGpuRenderTarget ?? (this._activeGpuRenderTarget = this._renderer.renderTarget.getGpuRenderTarget(this._activeRenderTarget)), r = this._gl, i = un[e], a = this._stencilCache;
+    const n = this._activeGpuRenderTarget ?? (this._activeGpuRenderTarget = this._renderer.renderTarget.getGpuRenderTarget(this._activeRenderTarget)), r = this._gl, i = hn[e], a = this._stencilCache;
     if (n.stencilMode = e, n.stencilReference = t, e === Oe.DISABLED) {
       this._stencilCache.enabled && (this._stencilCache.enabled = !1, r.disable(r.STENCIL_TEST));
       return;
@@ -28366,7 +28366,7 @@ class Kp {
   }
   ensureUniformGroup(e) {
     const t = this.getUniformGroupData(e);
-    e.buffer || (e.buffer = new ln({
+    e.buffer || (e.buffer = new on({
       data: new Float32Array(t.layout.size / 4),
       usage: ke.UNIFORM | ke.COPY_DST
     }));
@@ -28391,7 +28391,7 @@ class Kp {
   }
   syncUniformGroup(e, t, n) {
     const r = this.getUniformGroupData(e);
-    e.buffer || (e.buffer = new ln({
+    e.buffer || (e.buffer = new on({
       data: new Float32Array(r.layout.size / 4),
       usage: ke.UNIFORM | ke.COPY_DST
     }));
@@ -31666,7 +31666,7 @@ class Tm {
     const t = 256 / tn;
     for (let n = 0; n < t; n++) {
       let r = ke.UNIFORM | ke.COPY_DST;
-      n === 0 && (r |= ke.COPY_SRC), this._buffers.push(new ln({
+      n === 0 && (r |= ke.COPY_SRC), this._buffers.push(new on({
         data: this._batchBuffer.data,
         usage: r
       }));
@@ -31712,7 +31712,7 @@ class Tm {
   }
   _getBindGroup(e) {
     if (!this._bindGroups[e]) {
-      const t = new on({
+      const t = new an({
         0: this._getBufferResource(e)
       });
       this._bindGroups[e] = t;
@@ -31812,7 +31812,7 @@ class Am {
     this._colorMask !== e && (this._colorMask = e, this._updatePipeHash());
   }
   setStencilMode(e) {
-    this._stencilMode !== e && (this._stencilMode = e, this._stencilState = un[e], this._updatePipeHash());
+    this._stencilMode !== e && (this._stencilMode = e, this._stencilState = hn[e], this._updatePipeHash());
   }
   /**
    * A packed key for everything a render bundle recorded right now would bake into itself: the
@@ -33071,7 +33071,7 @@ const $l = class Im {
   }
   _createTextureBindGroup(e) {
     const t = e.source;
-    return this._bindGroupHash[e.uid] = new on({
+    return this._bindGroupHash[e.uid] = new an({
       0: t,
       1: t.style,
       2: new Ft({
@@ -33666,12 +33666,12 @@ function TS(s) {
   };
 }
 const AS = "biab.layout.leftHanded", _r = () => typeof window > "u" ? null : window;
-let bn = null;
+let gn = null;
 function ES() {
   const s = { top: 0, right: 0, bottom: 0, left: 0 };
   if (typeof document > "u" || !document.body || typeof getComputedStyle != "function") return s;
-  (!bn || !bn.isConnected) && (bn = document.createElement("div"), bn.setAttribute("aria-hidden", "true"), bn.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);", document.body.appendChild(bn));
-  const e = getComputedStyle(bn), t = (n) => Ce(parseFloat(n));
+  (!gn || !gn.isConnected) && (gn = document.createElement("div"), gn.setAttribute("aria-hidden", "true"), gn.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);", document.body.appendChild(gn));
+  const e = getComputedStyle(gn), t = (n) => Ce(parseFloat(n));
   return { top: t(e.paddingTop), right: t(e.paddingRight), bottom: t(e.paddingBottom), left: t(e.paddingLeft) };
 }
 function CS() {
@@ -33697,7 +33697,7 @@ function kS() {
     leftHanded: MS()
   };
 }
-let ct = null, Bi = null, En = null, Ei = !1, Vm = 0, ts = null;
+let ct = null, Bi = null, An = null, Ei = !1, Vm = 0, ts = null;
 function PS(s) {
   ts = s, Rt();
 }
@@ -33714,15 +33714,15 @@ function RS(s) {
   return n - t + Ce(parseFloat(r.paddingTop)) + Ce(parseFloat(r.paddingBottom));
 }
 function wo() {
-  if (En = null, !ct) return null;
+  if (An = null, !ct) return null;
   const s = kS(), e = zl(s.width, s.height), t = zm(s), n = Hm(s), r = ct.dock ? ct.dock.measure(t, n) : 0, i = t === "bottom" ? n.w : Math.max(0, n.w - r), a = typeof ct.topBar == "function" ? ct.topBar(e, i) : ct.topBar ?? 0, o = ts ? ts.length(t, n, a) : 0, l = ts && t !== "bottom" ? RS(ct.dock) : 0, h = TS({ ...s, topBar: a, dockBar: t === "bottom" ? r : 0, dockRail: t === "bottom" ? 0 : r, title: o, dockLength: l });
   return Bi = h, Vm++, ct.dock?.place(h.dockMode, h.dock), ct.onLayout(h), ts?.place(h), h;
 }
 function Rt() {
   const s = _r();
-  !ct || En !== null || (s?.requestAnimationFrame ? En = s.requestAnimationFrame(() => {
+  !ct || An !== null || (s?.requestAnimationFrame ? An = s.requestAnimationFrame(() => {
     wo();
-  }) : (En = 0, Promise.resolve().then(() => {
+  }) : (An = 0, Promise.resolve().then(() => {
     wo();
   })));
 }
@@ -33742,7 +33742,7 @@ function BS() {
     for (const e of jm) s.removeEventListener(e, Rt);
     s.visualViewport?.removeEventListener("resize", Rt), s.visualViewport?.removeEventListener("scroll", Rt);
   }
-  s && En !== null && s.cancelAnimationFrame && s.cancelAnimationFrame(En), Ei = !1, En = null, ct = null, Bi = null;
+  s && An !== null && s.cancelAnimationFrame && s.cancelAnimationFrame(An), Ei = !1, An = null, ct = null, Bi = null;
 }
 const Qs = /* @__PURE__ */ new Map();
 let Xm = !1, So = null;
@@ -33954,11 +33954,11 @@ async function YS(s) {
     sym: f,
     sanctum: p,
     hud: m,
-    logo: An(g, "logo"),
+    logo: Tn(g, "logo"),
     banners: {
-      great: An(b, "banner_great"),
-      epic: An(_, "banner_epic"),
-      legendary: An(y, "banner_legendary")
+      great: Tn(b, "banner_great"),
+      epic: Tn(_, "banner_epic"),
+      legendary: Tn(y, "banner_legendary")
     },
     fx: v
   };
@@ -33972,7 +33972,7 @@ async function qS() {
     }
   throw new Error("missing art/bg/cabinet_port.json");
 }
-function An(s, e) {
+function Tn(s, e) {
   const t = s.textures[e];
   if (!t) throw new Error(`missing frame ${e}`);
   return t;
@@ -33982,10 +33982,10 @@ function Ht(s, e) {
   if (t && t.length) return t;
   const n = Object.keys(s.textures).filter((r) => r === e || r.startsWith(`${e}_`) || r.startsWith(`${e}${e}`)).sort();
   if (!n.length) throw new Error(`missing anim ${e}`);
-  return n.map((r) => An(s, r));
+  return n.map((r) => Tn(s, r));
 }
 function _u(s, e) {
-  return An(s.hud, e);
+  return Tn(s.hud, e);
 }
 function Ds(s, e, t) {
   const n = s.sym[e.toLowerCase()];
@@ -33994,7 +33994,7 @@ function Ds(s, e, t) {
 }
 function Us(s, e, t) {
   const n = typeof e == "number" ? `seal_${e}_${t}` : `shift_${e[1]}_${t}`;
-  return An(s.sanctum, n);
+  return Tn(s.sanctum, n);
 }
 var Aa = {};
 var yu;
@@ -37294,11 +37294,11 @@ function q2(s, e = {}) {
   const he = new Float32Array(sn), ve = new Float32Array(sn), be = new Float64Array(sn), De = new Float32Array(sn), we = new Float32Array(sn), Ue = new Float32Array(sn), Ne = new Uint8Array(sn);
   let de = 0, Se = null, Ee = null, ue = null, St = 1, Kt = 0, Jt = 0, Rn = 0, In = 0, Zt = !1, mt = 0, gt = 0, Qt = bs, xr = -1e9;
   const Tt = { GC: null, SC: null }, en = { GC: null, SC: null };
-  let Bn = 0, dn = [], Xl = 0, Fn = null, vr = !1, Ts = 0, Fi = 0, wr = 0, Sr = 0;
+  let Bn = 0, un = [], Xl = 0, Fn = null, vr = !1, Ts = 0, Fi = 0, wr = 0, Sr = 0;
   s.onCurrencyChange(() => Tr()), s.airborneFrom(() => {
     let F = 0;
     for (let B = 0; B < _t; B++) P[B] && (F += O2(I[B], k[B], D[B]));
-    for (const B of dn) B.plan.mode !== "none" && (F += B.counted ? 0 : B.cents);
+    for (const B of un) B.plan.mode !== "none" && (F += B.counted ? 0 : B.cents);
     return F;
   });
   const As = (F) => F ? "SC" : "GC", Sg = () => {
@@ -37462,23 +37462,23 @@ function q2(s, e = {}) {
     mt = ce.x, gt = ce.y, Qt = ce.size;
     const Fe = s.currency() === "SC" ? 1 : 0;
     Tg(Fe);
-    const ot = B.reduce((fn, Ze) => Ze.ramp && Ze.ramp.tier > fn.tier ? Ze.ramp : fn, B[0].ramp || dg(1)), At = Cg(F, W, K, ot.pop);
+    const ot = B.reduce((dn, Ze) => Ze.ramp && Ze.ramp.tier > dn.tier ? Ze.ramp : dn, B[0].ramp || dg(1)), At = Cg(F, W, K, ot.pop);
     if (At < 0) {
       s.pulse(4), s.render();
       return;
     }
     let Es = 0, Gn = 0;
     const Ar = ne ? Pi : Math.max(600, Math.min(1250, R * 0.5)), Ln = Math.max(0, R - Ar), Er = Math.max(1, ne ? 1 : ot.waves), Cr = Math.ceil(W / Er), ec = Ln / Er;
-    for (const fn of B) {
-      const Ze = fn.ramp || ot;
+    for (const dn of B) {
+      const Ze = dn.ramp || ot;
       if (!ne && Ze.glow > 0) {
-        const On = Fg(fn);
+        const On = Fg(dn);
         Mg(On.x, On.y, Math.max(On.r, 30 + 110 * Ze.glow), Math.min(1, 0.25 + 0.45 * Ze.glow), 380 + 320 * Ze.glow, Fe, se);
       }
-      for (let On = 0; On < fn.count; On++, Gn++) {
+      for (let On = 0; On < dn.count; On++, Gn++) {
         if (E >= We) continue;
         const Pe = E++;
-        x[Pe] = ne ? 1 : 0, Bg(fn, Pe);
+        x[Pe] = ne ? 1 : 0, Bg(dn, Pe);
         const Gi = In > 0 ? Math.min(Ze.size, Math.max(bs * 1.6, In / 5)) : Ze.size, Og = Math.max(30, d[Pe] - Gi * 0.6 - 8), Dg = Math.min(Ze.height, Og) * (0.55 + 0.45 * r()), tc = (r() * 2 - 1) * Ze.spread;
         c[Pe] = h[Pe] + tc, u[Pe] = d[Pe] - Dg;
         const Mr = Gi * 0.6;
@@ -37494,8 +37494,8 @@ function q2(s, e = {}) {
     ne || Eg(ot, Fe), L[At] && L[At].launch(se), ne || Ig(), s.render(), Rg();
   }, Gg = () => {
     Fn = null;
-    const F = dn;
-    if (dn = [], !F.length) return;
+    const F = un;
+    if (un = [], !F.length) return;
     s.render();
     const B = F.filter((se) => se.plan.mode !== "none");
     if (!B.length) return;
@@ -37508,12 +37508,12 @@ function q2(s, e = {}) {
       return s.render(), B;
     if (B.mode === "fade" && s.fade(), a) {
       const R = t();
-      return dn.length || (Xl = R), dn.push({ plan: B, cents: W, counted: !!F.counted, from: F.from, fromRect: F.fromRect }), s.render(), Fn === null && (Fn = setTimeout(Gg, Math.max(0, R2 - (R - Xl)))), B;
+      return un.length || (Xl = R), un.push({ plan: B, cents: W, counted: !!F.counted, from: F.from, fromRect: F.fromRect }), s.render(), Fn === null && (Fn = setTimeout(Gg, Math.max(0, R2 - (R - Xl)))), B;
     }
     return Ql(F.counted ? 0 : W, [{ from: F.from, fromRect: F.fromRect, count: B.count, ramp: B.ramp }], B.count, B.ms, B.tier, B.mode === "fade"), B;
   }
   function Tr() {
-    Fn !== null && (clearTimeout(Fn), Fn = null, dn = []);
+    Fn !== null && (clearTimeout(Fn), Fn = null, un = []);
     for (let F = 0; F < _t; F++)
       P[F] && L[F] && L[F].stop(), P[F] = 0, L[F] = null;
     E = 0, w.fill(-1), re = 0, de = 0, Zl(), ue && (ue.setTransform(1, 0, 0, 1, 0, 0), ue.clearRect(0, 0, Kt, Jt)), Ee && Ee.classList.remove("on"), Zt = !1, s.render();
@@ -37522,7 +37522,7 @@ function q2(s, e = {}) {
     fly: Lg,
     finish: Tr,
     /** True while coins are in the air (or a batch is waiting). */
-    busy: () => E > 0 || dn.length > 0,
+    busy: () => E > 0 || un.length > 0,
     /** Coins in the air now (the pool's live count). */
     inAir: () => E,
     /** The shower's own cost per frame so far: frames drawn, mean and worst ms, and the most coins live at once. */
@@ -38713,7 +38713,7 @@ class FA {
   }
   veilOn() {
     if (this.veil) return;
-    const e = new cn();
+    const e = new ln();
     e.rect(0, 0, this.view.w, this.view.h).fill({ color: 1050628 }), e.alpha = 0, this.cele.addChildAt(e, 0), this.veil = e, this.veilT = 0;
   }
   lions(e, t = 0.62) {
@@ -38981,7 +38981,7 @@ function Uo(s, e, t) {
 }
 class nd {
   root = new Me();
-  mask = new cn();
+  mask = new ln();
   sprites = [];
   box = { x: 0, y: 0, w: 0, h: 0, cell: 1 };
   offset = 0;
@@ -39130,7 +39130,7 @@ async function JA(s = vo.wallet, e) {
   }
   return n;
 }
-const sd = 2e5, an = "jewel-sanctum";
+const sd = 2e5, En = "jewel-sanctum";
 function ZA() {
   if (typeof window < "u" && window.__JS_DEMO_BUILD__ === !0) return !0;
   try {
@@ -39168,7 +39168,7 @@ class eE {
     if (!Hl) throw new lt("This game needs a brand to run on. Open it from the lobby.", 0);
     const e = await vo.brand();
     this.modeCurrency = e.currencyMode === "sc_only" ? "sc_only" : "dual", this.currency = this.modeCurrency === "sc_only" ? "SC" : yA();
-    const t = (e.games ?? []).find((r) => r.slug === an);
+    const t = (e.games ?? []).find((r) => r.slug === En);
     if (!t) throw new lt("This game is not in this site's lobby.", 0);
     const n = (t.entryLevelsCents ?? []).filter((r) => Number.isInteger(r) && r > 0);
     if (!n.length) throw new lt("This game has no entries configured.", 0);
@@ -39194,7 +39194,7 @@ class eE {
       try {
         const r = await Ai("/v1/player/play", {
           method: "POST",
-          body: JSON.stringify({ gameSlug: an, currency: this.currency, level: e, play: { boost: t } })
+          body: JSON.stringify({ gameSlug: En, currency: this.currency, level: e, play: { boost: t } })
         });
         if (r.balances && (this.balances = r.balances), ms({ type: "round", roundId: r.roundId, balances: r.balances }), !r.outcome || !Array.isArray(r.outcome.draws)) throw new Error("server did not return a sanctum outcome");
         return r.outcome;
@@ -39242,7 +39242,7 @@ const sE = [2, 3, 4, 5, 6, 8, 10];
 class rE {
   constructor(e, t, n, r) {
     this.app = e, this.art = t, this.audio = n, this.session = r, this.care = hT({
-      slug: an,
+      slug: En,
       coin: () => this.session.demo ? "COINS" : this.session.currency,
       noun: "spin",
       say: (i) => this.setNote(i)
@@ -39279,10 +39279,10 @@ class rE {
       onClose: () => ms({ type: "close" }),
       // WI-670b: the shared menu's How to win and Rules (coin-standard.md 8.2).
       menu: { howTo: () => this.goal.open(), rules: () => this.rules.open() }
-    }), this.chrome.setSound(this.soundOn), this.mastery = g2({ slug: an, api: Ai, rect: () => this.zones?.stage ?? null, slot: this.chrome.bar, register: Le }), this.chrome.balance.after(this.mastery.el), sg("game-data.json").then((i) => {
+    }), this.chrome.setSound(this.soundOn), this.mastery = g2({ slug: En, api: Ai, rect: () => this.zones?.stage ?? null, slot: this.chrome.bar, register: Le }), this.chrome.balance.after(this.mastery.el), sg("game-data.json").then((i) => {
       this.chrome.setPaytable(i), this.relayoutHtml();
     }).catch(() => {
-    }), this.mountDock(), BA(an, this.session.demo ? { sharedBase: "./", probe: !1 } : {}), IS({ topBar: (i, a) => this.chrome.measureBar(a), dock: this.dock, onLayout: (i) => this.onLayout(i) }), Le("stage", "stage", () => this.zones?.stage ?? null), Le("reels", "hit-area", () => {
+    }), this.mountDock(), BA("jewel-sanctum", this.session.demo ? { sharedBase: "./", probe: !1 } : {}), IS({ topBar: (i, a) => this.chrome.measureBar(a), dock: this.dock, onLayout: (i) => this.onLayout(i) }), Le("stage", "stage", () => this.zones?.stage ?? null), Le("reels", "hit-area", () => {
       const i = this.view, a = this.zones;
       if (!i || !a) return null;
       const o = Math.min(i.grid.x, i.sanctum.x), l = Math.max(i.grid.x + i.grid.w, i.sanctum.x + i.sanctum.w);
@@ -39317,13 +39317,13 @@ class rE {
   fx;
   banner = new Te();
   amount;
-  amountPlate = new cn();
+  amountPlate = new ln();
   winLayer = new Me();
   lineCards = [];
   winAnchor = { x: 0, y: 0 };
   plaque = new Me();
   plaqueSprite = new Te();
-  plaqueCover = new cn();
+  plaqueCover = new ln();
   plaqueNum = new Vr({ text: "", style: Da(28) });
   running = !1;
   /** A round is out at the server or being shown: the dock refuses a second press and the shell refuses a coin change. */
@@ -39347,7 +39347,7 @@ class rE {
   mastery = null;
   rules = mT({ accent: "#e2b657", title: "Jewel Sanctum" });
   /** HOW TO WIN over the stage the first time, and the dock's How to win after (goal.js). */
-  goal = ST({ slug: an, rect: () => this.zones?.stage ?? null, register: Le });
+  goal = ST({ slug: En, rect: () => this.zones?.stage ?? null, register: Le });
   /** The raise pause (WI-658): fed one settled spin at a time; asked before the entry or its cost goes up. */
   care;
   letters = [["J", "J", "J"], ["J", "J", "J"], ["J", "J", "J"]];
@@ -39893,7 +39893,7 @@ function iE(s, e) {
   s.style.left = `${e.x}px`, s.style.top = `${e.y}px`, s.style.width = `${e.w}px`, s.style.height = `${e.h}px`;
 }
 VS();
-yS(an);
+yS(En);
 async function aE() {
   const s = Le("boot", "readout", () => null), e = document.getElementById("js-play");
   await Promise.all([
@@ -39969,7 +39969,7 @@ async function aE() {
   };
 }
 aE().catch((s) => {
-  xS(an, s), mS(s);
+  xS(En, s), mS(s);
 });
 q.add(r_);
 q.mixin(Me, i_);
