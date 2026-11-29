@@ -1,0 +1,195 @@
+{
+  "src": [
+    "sfx_sprite.webm",
+    "sfx_sprite.mp3"
+  ],
+  "urls": [
+    "sfx_sprite.webm",
+    "sfx_sprite.mp3"
+  ],
+  "sprite": {
+    "sfx_anticipation": [
+      400,
+      2800
+    ],
+    "sfx_auto_start": [
+      3600,
+      400
+    ],
+    "sfx_auto_stop": [
+      4400,
+      350
+    ],
+    "sfx_bet_down": [
+      5150,
+      400
+    ],
+    "sfx_bet_up": [
+      5950,
+      450
+    ],
+    "sfx_cele_end": [
+      6800,
+      1600
+    ],
+    "sfx_coin_shower": [
+      8800,
+      1950,
+      true
+    ],
+    "sfx_countup": [
+      11150,
+      800,
+      true
+    ],
+    "sfx_countup_end": [
+      12350,
+      900
+    ],
+    "sfx_error": [
+      13650,
+      400
+    ],
+    "sfx_gem_high": [
+      14450,
+      1200
+    ],
+    "sfx_gem_low": [
+      16050,
+      650
+    ],
+    "sfx_gem_mid": [
+      17100,
+      950
+    ],
+    "sfx_line_1": [
+      18450,
+      910
+    ],
+    "sfx_line_2": [
+      19760,
+      980
+    ],
+    "sfx_line_3": [
+      21140,
+      995
+    ],
+    "sfx_line_4": [
+      22535,
+      1080
+    ],
+    "sfx_line_5": [
+      24015,
+      1175
+    ],
+    "sfx_lion_grind": [
+      25590,
+      1000
+    ],
+    "sfx_multiply": [
+      26990,
+      1050
+    ],
+    "sfx_plaque": [
+      28440,
+      900
+    ],
+    "sfx_reel_spin": [
+      29740,
+      1920,
+      true
+    ],
+    "sfx_reel_stop_1": [
+      32060,
+      280
+    ],
+    "sfx_reel_stop_2": [
+      32740,
+      280
+    ],
+    "sfx_reel_stop_3": [
+      33420,
+      300
+    ],
+    "sfx_sanctum_stop": [
+      34120,
+      850
+    ],
+    "sfx_seal_flash": [
+      35370,
+      700
+    ],
+    "sfx_shift_burst": [
+      36470,
+      750
+    ],
+    "sfx_shift_slam": [
+      37620,
+      2000
+    ],
+    "sfx_shift_tick": [
+      40020,
+      280
+    ],
+    "sfx_shift_trigger": [
+      40700,
+      1000
+    ],
+    "sfx_skip": [
+      42100,
+      70
+    ],
+    "sfx_spin_start": [
+      42570,
+      550
+    ],
+    "sfx_tier_epic": [
+      43520,
+      2100
+    ],
+    "sfx_tier_great": [
+      46020,
+      1600
+    ],
+    "sfx_tier_legendary": [
+      48020,
+      2800
+    ],
+    "sfx_toast": [
+      51220,
+      350
+    ],
+    "sfx_toggle_off": [
+      51970,
+      300
+    ],
+    "sfx_toggle_on": [
+      52670,
+      350
+    ],
+    "sfx_ui_click": [
+      53420,
+      90
+    ],
+    "sfx_wild": [
+      53910,
+      1700
+    ],
+    "sfx_win_line_m": [
+      56010,
+      1200
+    ],
+    "sfx_win_line_s": [
+      57610,
+      965
+    ]
+  },
+  "loop_cues": [
+    "sfx_coin_shower",
+    "sfx_countup",
+    "sfx_reel_spin"
+  ],
+  "gap_ms": 400,
+  "sample_rate": 44100,
+  "note": "Howler: new Howl({src, sprite}). Sprite values are [offsetMs, durationMs] or [offsetMs, durationMs, true] for loops. 400 ms silence between cues avoids MP3/Opus bleed."
+}

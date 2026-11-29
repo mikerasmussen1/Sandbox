@@ -1,0 +1,1 @@
+{"frames": {"banner_legendary": {"frame": {"x": 1, "y": 1, "w": 908, "h": 445}, "rotated": false, "trimmed": true, "spriteSourceSize": {"x": 266, "y": 113, "w": 908, "h": 445}, "sourceSize": {"w": 1400, "h": 640}, "anchor": {"x": 0.5, "y": 0.5}}}, "meta": {"image": "banner_legendary.png", "format": "RGBA8888", "size": {"w": 912, "h": 448}, "scale": "1"}}
